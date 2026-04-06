@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset On Paper Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --butter: #FFFFED;
+  --sun: #FFEB99;
+  --red: #CC0000;
+  --black: #000000;
+  --dark: #212121;
+  --parch: #F4F1EA;
+  --muted: #666666;
+  --rule: #D8D4CC;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--butter);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* grain texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px;
+  z-index: 9999;
+}
+
+.page { display: none; min-height: 100vh; flex-direction: column; }
+.page.active { display: flex; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp 0.3s ease forwards; }
+
+
+/* ═══════════════════════════════════════════
+   WELCOME PAGE, butter yellow background
+═══════════════════════════════════════════ */
+#pgWelcome {
+  background: #FDFBE8;
+  justify-content: space-between;
+}
+
+.win {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 48px 40px 44px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wbrand {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+.wtop {}
+
+.weyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.1s forwards;
+}
+
+.wtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 9vw, 68px);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--dark);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.25s forwards;
+}
+
+.wsub {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.4s forwards;
+}
+
+.wcards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.55s forwards;
+}
+
+.wcard {
+  background: rgba(0,0,0,0.06);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.wcard-n {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--red);
+  padding-top: 2px;
+}
+
+.wcard-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 2px;
+}
+
+.wcard-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.wbottom {
+  opacity: 0;
+  animation: fadeUp 0.5s 0.75s forwards;
+}
+
+.wdivya {
+  background: rgba(0,0,0,0.08);
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.wdl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.wdt {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.btn-enter {
+  width: 100%;
+  background: var(--dark);
+  color: var(--butter);
+  border: none;
+  padding: 18px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s;
+}
+.btn-enter:hover { background: var(--red); }
+.btn-enter span { font-size: 20px; }
+
+
+/* ═══════════════════════════════════════════
+   HUB PAGE
+═══════════════════════════════════════════ */
+#pgHub { background: var(--butter); }
+
+.hub {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 48px 40px 60px;
+  width: 100%;
+}
+
+.hback {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 36px;
+  display: block;
+}
+.hback:hover { color: var(--dark); }
+
+.htitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.htitle em { font-style: italic; color: var(--red); }
+
+.hsub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* streak */
+.streak { display: flex; align-items: center; gap: 7px; margin-bottom: 32px; }
+.sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+.sdot.done { background: var(--red); }
+.sdot.today { background: var(--sun); box-shadow: 0 0 0 2px var(--red); }
+.snote { font-size: 11px; color: var(--muted); font-style: italic; margin-left: 4px; }
+
+.scards { display: flex; flex-direction: column; gap: 2px; }
+
+.sc {
+  background: var(--parch);
+  padding: 20px 24px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: all 0.15s;
+}
+.sc:hover, .sc.rec {
+  background: var(--dark);
+  border-left-color: var(--red);
+  transform: translateX(3px);
+}
+.sc:hover .sn, .sc.rec .sn { color: var(--sun); }
+.sc:hover .sname, .sc.rec .sname { color: var(--butter); }
+.sc:hover .swhen, .sc.rec .swhen { color: #666; }
+.sc:hover .sarr, .sc.rec .sarr { color: var(--red); }
+.sc.rec { border-left-color: var(--sun); }
+
+.sn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--red);
+  display: block;
+  margin-bottom: 4px;
+}
+.sname {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 3px;
+}
+.swhen { font-size: 12px; color: var(--muted); font-style: italic; }
+.sarr { font-size: 18px; color: var(--rule); flex-shrink: 0; }
+.rtag {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--dark);
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 2px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.letter-hub-card {
+  background: var(--sun);
+  padding: 20px 24px;
+  cursor: pointer;
+  border-left: 3px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 3px;
+  transition: all 0.15s;
+}
+.letter-hub-card:hover { background: var(--dark); border-left-color: var(--sun); }
+.letter-hub-card:hover .sname { color: var(--butter) !important; }
+.letter-hub-card:hover .swhen { color: #888 !important; }
+.letter-hub-card:hover .sarr { color: var(--sun) !important; }
+
+.hfoot {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hfn { font-size: 11px; color: var(--muted); font-style: italic; }
+.qlink {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+}
+.qlink:hover { text-decoration: underline; }
+
+.feedback-link-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.feedback-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+}
+.feedback-link:hover { text-decoration: underline; }
+
+
+/* ═══════════════════════════════════════════
+   STEP EXPERIENCE PAGE
+═══════════════════════════════════════════ */
+#pgStep { background: var(--butter); }
+
+.shdr {
+  background: var(--sun);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.sbk {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.sbk:hover { color: var(--dark); }
+
+.shlbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.pdots { display: flex; gap: 5px; }
+.pd { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.15); transition: background 0.3s; }
+.pd.active { background: var(--red); }
+.pd.done { background: var(--dark); }
+
+.scnt {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 44px 40px 60px;
+  width: 100%;
+}
+
+/* ── Intro screen ── */
+.top-bar {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.si-step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.si-tag {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.what-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.what-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.si-meaning {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 490px;
+}
+.si-meaning strong { color: var(--dark); font-weight: 500; }
+
+.pencue {
+  background: var(--parch);
+  padding: 14px 18px;
+  border-radius: 3px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pencue-ico { font-size: 20px; flex-shrink: 0; padding-top: 2px; }
+.pencue-txt { font-size: 13px; color: var(--dark); line-height: 1.55; }
+.pencue-txt strong { font-weight: 500; }
+
+.btn-go {
+  background: var(--dark);
+  color: var(--butter);
+  border: none;
+  padding: 15px 30px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-go:hover { background: var(--red); }
+
+/* ── Exercise screen ── */
+.ex-section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ex-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.exhdr { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+.exbadge {
+  background: var(--sun);
+  color: var(--dark);
+  min-width: 80px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.extitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.exprompt {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 14px;
+  max-width: 490px;
+}
+.exprompt em { font-style: italic; color: var(--dark); }
+
+/* Divya says, on exercise pages */
+.exdivya {
+  background: var(--sun);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+.exdl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(33,33,33,0.5);
+  margin-bottom: 5px;
+}
+.exdt {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Timer */
+.trow { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.tdisp { font-family: 'DM Mono', monospace; font-size: 24px; min-width: 66px; color: var(--dark); }
+.tdisp.running { color: var(--red); }
+.tdisp.done { color: var(--muted); }
+.tbtn {
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 7px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--dark);
+  transition: all 0.15s;
+}
+.tbtn:hover { background: var(--dark); color: var(--butter); border-color: var(--dark); }
+
+/* Sketch area */
+.skarea { margin-bottom: 26px; }
+
+.sklbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sklbl::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+.skwrap {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 20px;
+  overflow: hidden;
+}
+.skwrap svg { width: 100%; height: auto; display: block; }
+
+.sknote {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sknote::before { content: '✏'; font-size: 12px; }
+
+/* Navigation */
+.exnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+.btn-nxt {
+  background: var(--dark);
+  color: var(--butter);
+  border: none;
+  padding: 13px 26px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-nxt:hover { background: var(--red); }
+.btn-skp {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.btn-skp:hover { color: var(--dark); }
+
+/* Complete */
+.compwrap { text-align: center; padding: 20px 0 40px; }
+.compglyph { font-size: 52px; display: block; margin-bottom: 24px; animation: popIn 0.5s 0.1s both; }
+.comptitle { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; margin-bottom: 10px; }
+.compsub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 380px; margin: 0 auto 32px; }
+.nxtcard {
+  background: var(--parch);
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 24px;
+  border-left: 3px solid var(--sun);
+}
+.nxtlbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.nxtname { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 5px; }
+.nxtwhen { font-size: 12px; color: var(--muted); font-style: italic; }
+/* Complete / Closing */
+.closing-wrap { padding: 8px 0 48px; }
+.done-specific {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.85;
+  margin-bottom: 20px;
+  max-width: 490px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+}
+
+.closing-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  display: block;
+}
+.closing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 4px;
+  line-height: 1.15;
+}
+.closing-sub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.reflection-block {
+  background: #FAF0C0;
+  border-left: 3px solid var(--red);
+  padding: 20px 24px;
+  margin: 20px 0 24px;
+}
+
+.reflection-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.reflection-q {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+.reflection-q:last-child { margin-bottom: 0; }
+
+.closing-sub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.closing-para {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.85;
+  margin-bottom: 18px;
+  max-width: 490px;
+}
+
+.divya-note-toggle {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin: 32px 0 0 0;
+}
+
+.divya-note-toggle-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.divya-note-toggle-arrow {
+  font-size: 16px;
+  color: var(--red);
+  transition: transform 0.2s;
+}
+
+.divya-note-toggle.expanded .divya-note-toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.divya-note-content {
+  display: none;
+  padding-top: 24px;
+}
+
+.divya-note-content.expanded {
+  display: block;
+}
+.closing-quote-block {
+  background: var(--parch);
+  border-left: 3px solid var(--red);
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.closing-quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.8;
+}
+.btn-letter {
+  background: none;
+  border: 1px solid rgba(33,33,33,0.2);
+  padding: 11px 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-letter:hover { background: var(--dark); color: var(--butter); border-color: var(--dark); }
+
+.letter-wrap {
+  padding: 8px 0 48px;
+}
+
+.letter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+
+.letter-intro {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 460px;
+  font-style: italic;
+}
+
+.letter-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 24px;
+}
+
+.letter-prompt-item {
+  background: var(--parch);
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.letter-prompt-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--red);
+  padding-top: 2px;
+  flex-shrink: 0;
+  letter-spacing: 0.1em;
+}
+
+.letter-prompt-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+
+.letter-prompt-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.letter-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.letter-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+  margin: 28px 0;
+}
+
+.closing-find-me {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.closing-find-intro {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--dark);
+  margin-top: 28px;
+  margin-bottom: 2px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.closing-channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.closing-channel {
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--rule);
+  padding: 20px 22px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.closing-channel:hover { 
+  background: rgba(0,0,0,0.06);
+  border-color: var(--red);
+}
+
+.closing-channel-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.closing-channel-handle {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+.closing-channel-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+  .closing-channels { grid-template-columns: 1fr; }
+}
+.closing-divider {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 28px 0;
+}
+.closing-footer {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 28px;
+  color: #999;
+}
+
+.compbtns { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; margin-top: 0; }
+
+.btn-ol {
+  background: none;
+  border: 1px solid var(--dark);
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--dark);
+}
+.btn-ol:hover { background: var(--dark); color: var(--butter); }
+
+@media (max-width: 500px) {
+  .win, .hub, .scnt { padding-left: 22px; padding-right: 22px; }
+  .shdr { padding-left: 22px; padding-right: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     WELCOME, butter yellow
+═══════════════════════════════════ -->
+<div id="pgWelcome" class="page active">
+  <div class="win">
+    <div>
+      <div class="wbrand">THINKING ON PAPER &nbsp;|&nbsp; RESET ON PAPER FRAMEWORK &nbsp;|&nbsp; @thinkingonpaperr</div>
+
+      <div class="wtop">
+        <div class="weyebrow">A thinking tool. Not a productivity app.</div>
+        <h1 class="wtitle">Reset On Paper.</h1>
+        <p class="wsub">Four steps for when you're stuck.</p>
+      </div>
+
+      <div class="wcards">
+        <div class="wcard">
+          <span class="wcard-n">01</span>
+          <div>
+            <div class="wcard-title">This is a guided experience.</div>
+            <div class="wcard-desc">It walks you through one step at a time, with a prompt, a timer, and a sketch of how to work it on paper.</div>
+          </div>
+        </div>
+        <div class="wcard">
+          <span class="wcard-n">02</span>
+          <div>
+            <div class="wcard-title">You'll need a notebook and a pen.</div>
+            <div class="wcard-desc">The thinking happens on paper. This screen is just the guide.</div>
+          </div>
+        </div>
+        <div class="wcard">
+          <span class="wcard-n">03</span>
+          <div>
+            <div class="wcard-title">Jump to wherever you're stuck.</div>
+            <div class="wcard-desc">You don't have to start at Step 1. Pick the step that matches where you are right now.</div>
+          </div>
+        </div>
+        <div class="wcard">
+          <span class="wcard-n">04</span>
+          <div>
+            <div class="wcard-title">Come back as many times as you need.</div>
+            <div class="wcard-desc">The framework doesn't expire. Neither does being stuck.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wbottom">
+      <div class="wdivya">
+        <div class="wdl">Divya says</div>
+        <div class="wdt">"Make yourself a tea. Or don't. Either way, find a pen that actually works. You will blame the pen otherwise."</div>
+      </div>
+      <button class="btn-enter" onclick="goHub()">
+        <span>Let's work through your stuck point</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     HUB
+═══════════════════════════════════ -->
+<div id="pgHub" class="page">
+  <div class="hub">
+    <button class="hback" onclick="goWelcome()">← Back to intro</button>
+    <h1 class="htitle">Where are you<br><em>right now?</em></h1>
+    <p class="hsub">Pick the step that matches your stuck point.</p>
+    <div class="streak" id="streakWrap"></div>
+    <div class="scards">
+      <div class="sc" id="card0" onclick="startStep(0)">
+        <div><span class="sn">01</span><span class="sname">Spill it.</span><span class="swhen">When you're overwhelmed and can't locate the problem</span></div>
+        <span class="sarr">→</span>
+      </div>
+      <div class="sc" id="card1" onclick="startStep(1)">
+        <div><span class="sn">02</span><span class="sname">Name it.</span><span class="swhen">When you know something's wrong but can't find the word</span></div>
+        <span class="sarr">→</span>
+      </div>
+      <div class="sc" id="card2" onclick="startStep(2)">
+        <div><span class="sn">03</span><span class="sname">Dream the after.</span><span class="swhen">When you can't see a way forward, or can't believe it's available</span></div>
+        <span class="sarr">→</span>
+      </div>
+      <div class="sc" id="card3" onclick="startStep(3)">
+        <div><span class="sn">04</span><span class="sname">Roll the ball.</span><span class="swhen">When you have clarity but can't move, or can't let go</span></div>
+        <span class="sarr">→</span>
+      </div>
+    </div>
+    <div class="letter-hub-card" onclick="showPage('pgLetter')">
+      <div>
+        <span class="sn" style="color:var(--red);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;display:block;margin-bottom:4px">✦</span>
+        <span class="sname" style="font-family:'Playfair Display',serif;font-size:20px;display:block;margin-bottom:3px;color:var(--dark)">Write a letter to yourself.</span>
+        <span class="swhen" style="font-size:12px;color:#7a6a50;font-style:italic">Done working through something? Capture what shifted.</span>
+      </div>
+      <span class="sarr" style="font-size:18px;color:#b8a88a">→</span>
+    </div>
+    <div class="feedback-link-row">
+      <a href="https://forms.gle/AcumRukia2zLyEY19" target="_blank" class="feedback-link">Give feedback on this toolkit →</a>
+    </div>
+    <div class="hfoot">
+      <span class="hfn">Not sure which step? Take the quiz first.</span>
+      <a href="index.html" class="qlink">← Take the quiz</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     STEP EXPERIENCE
+═══════════════════════════════════ -->
+<div id="pgLetter" class="page" style="background:#FDFBE8">
+<style>
+.lp { min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:52px 24px 100px; }
+.lp-inner { width:100%; max-width:520px; }
+
+.lp-back { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); background:none; border:none; cursor:pointer; margin-bottom:40px; display:block; padding:0; }
+.lp-back:hover { color:var(--dark); }
+
+.lp-music-prompt {
+  display:flex; align-items:flex-start; gap:10px;
+  background:rgba(0,0,0,0.04); padding:14px 18px;
+  margin-bottom:52px;
+}
+.lp-music-note { font-size:16px; flex-shrink:0; color:var(--muted); padding-top:1px; }
+.lp-music-text { font-size:13px; color:var(--muted); font-style:italic; line-height:1.6; }
+.lp-music-text em { font-style:normal; color:var(--dark); }
+
+.lp-date { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:28px; letter-spacing:.08em; }
+.lp-dear { font-family:'Playfair Display',serif; font-size:26px; font-weight:400; font-style:italic; color:var(--dark); margin-bottom:8px; }
+.lp-opening { font-family:'Playfair Display',serif; font-size:14px; font-style:italic; color:var(--muted); line-height:1.85; margin-bottom:56px; max-width:420px; }
+
+.lp-section { margin-bottom:52px; }
+.lp-num { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--red); margin-bottom:10px; display:block; }
+.lp-heading { font-family:'Playfair Display',serif; font-size:22px; font-weight:400; color:var(--dark); margin-bottom:8px; line-height:1.2; }
+.lp-prompt { font-size:13px; color:var(--muted); font-style:italic; line-height:1.7; margin-bottom:20px; }
+
+/* Paper lines, purely decorative, no input */
+.lp-paper { display:flex; flex-direction:column; gap:0; }
+.lp-paper-line {
+  height:36px;
+  border-bottom:1px solid #D8D4CC;
+  width:100%;
+}
+.lp-paper-line:first-child { border-bottom-color:#CC0000; opacity:0.25; }
+
+.lp-starter {
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  font-style:italic;
+  color:#C8C4BC;
+  margin-bottom:6px;
+  padding-left:2px;
+}
+
+.lp-divider { border:none; border-top:1px solid var(--rule); margin:60px 0; }
+
+.lp-closing-text { font-family:'Playfair Display',serif; font-size:15px; font-style:italic; color:var(--muted); line-height:1.9; margin-bottom:32px; max-width:420px; }
+.lp-sign { font-family:'Playfair Display',serif; font-size:18px; font-style:italic; color:var(--dark); margin-bottom:4px; }
+.lp-sign-attr { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:.1em; margin-bottom:52px; }
+
+.lp-actions { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.lp-save { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+</style>
+
+  <div class="lp">
+    <div class="lp-inner">
+
+      <button class="lp-back" onclick="goHub()">← Back to hub</button>
+
+      <!-- Music prompt -->
+      <div class="lp-music-prompt">
+        <span class="lp-music-note">♪</span>
+        <span class="lp-music-text">Put on something soft before you begin. Try searching <em>"ambient piano"</em> or <em>"lo-fi study music"</em> on YouTube or Spotify.</span>
+      </div>
+
+      <div class="lp-date" id="letterDate"></div>
+
+      <p class="lp-dear">Dear me,</p>
+      <p class="lp-opening">
+        You just worked through something real.<br>
+        Before you close this, open your notebook and write this letter.<br>
+        Not for anyone else. Just for you, so you don't forget what shifted.
+      </p>
+
+      <!-- Section 01 -->
+      <div class="lp-section">
+        <span class="lp-num">01</span>
+        <div class="lp-heading">The problem as I understood it</div>
+        <p class="lp-prompt">What were you carrying when you started? Write it exactly as it felt. Not the polished version.</p>
+        <p class="lp-starter">I came here because...</p>
+        <div class="lp-paper">
+          <div class="lp-paper-line"></div>
+          <div class="lp-paper-line"></div>
+        </div>
+      </div>
+
+      <!-- Section 02 -->
+      <div class="lp-section">
+        <span class="lp-num">02</span>
+        <div class="lp-heading">What I now know isn't true</div>
+        <p class="lp-prompt">Which of your obstacles turned out to be a story? Which belief shifted, even slightly?</p>
+        <p class="lp-starter">I used to think... but I now see...</p>
+        <div class="lp-paper">
+          <div class="lp-paper-line"></div>
+          <div class="lp-paper-line"></div>
+        </div>
+      </div>
+
+      <!-- Section 03 -->
+      <div class="lp-section">
+        <span class="lp-num">03</span>
+        <div class="lp-heading">The new story</div>
+        <p class="lp-prompt">If you had to rewrite the narrative, what does it say now? Even a rough draft counts.</p>
+        <p class="lp-starter">The truth, as I understand it now, is...</p>
+        <div class="lp-paper">
+          <div class="lp-paper-line"></div>
+          <div class="lp-paper-line"></div>
+        </div>
+      </div>
+
+      <!-- Section 04 -->
+      <div class="lp-section">
+        <span class="lp-num">04</span>
+        <div class="lp-heading">Hence onwards, I will</div>
+        <p class="lp-prompt">One concrete thing. Not a plan, a commitment. Small enough to actually do.</p>
+        <p class="lp-starter">I will...</p>
+        <div class="lp-paper">
+          <div class="lp-paper-line"></div>
+          <div class="lp-paper-line"></div>
+        </div>
+      </div>
+
+      <div class="lp-divider"></div>
+
+      <p class="lp-closing-text">
+        You don't need to have it all figured out.<br>
+        You just need to have been honest, and you were.<br>
+        That's the whole point of this.
+      </p>
+      <p class="lp-sign">With clarity,</p>
+      <p class="lp-sign-attr">Me &nbsp;·&nbsp; <span id="letterDateClosing"></span></p>
+
+      <div class="lp-actions">
+        <button class="btn-nxt" onclick="goHub()">Back to hub</button>
+        <p class="lp-save">Date it. Sign it. Keep it somewhere you'll find it.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="pgStep" class="page">
+  <div class="shdr">
+    <button class="sbk" onclick="goHub()">← Hub</button>
+    <span class="shlbl" id="shlbl">STEP 01</span>
+    <div class="pdots" id="pdots"></div>
+  </div>
+
+  <div class="scnt">
+
+    <!-- Intro Screen -->
+    <div class="screen active" id="scrIntro">
+      <div class="top-bar" id="iTopBar">THINKING ON PAPER &nbsp;|&nbsp; RESET ON PAPER FRAMEWORK &nbsp;|&nbsp; @thinkingonpaperr</div>
+      <h2 class="si-step-title" id="iTitle">step 01: spill it</h2>
+      <p class="si-tag" id="iTag">No editing. No rationalising. No trying to make it make sense yet.</p>
+
+      <div class="what-label">what I mean by this?</div>
+      <p class="si-meaning" id="iMeaning"></p>
+
+      <div class="pencue">
+        <span class="pencue-ico">✏️</span>
+        <div class="pencue-txt"><strong>Before you start:</strong> open your notebook to a fresh page. Uncap your pen. This screen is your guide. The thinking happens on paper.</div>
+      </div>
+
+      <button class="btn-go" onclick="startEx()">Start this step <span>→</span></button>
+    </div>
+
+    <!-- Exercise Screen -->
+    <div class="screen" id="scrEx">
+      <div class="ex-section-label">exercises</div>
+
+      <div class="exhdr">
+        <div class="exbadge" id="exBadge">1</div>
+        <h3 class="extitle" id="exTitle">The Brain Dump</h3>
+      </div>
+
+      <p class="exprompt" id="exPrompt"></p>
+
+      <div class="trow" id="trow" style="display:none">
+        <div class="tdisp" id="tdisp">7:00</div>
+        <button class="tbtn" id="tbtn" onclick="toggleTimer()">Start timer</button>
+      </div>
+
+      <div class="skarea">
+        <div class="sklbl">How this looks on your paper</div>
+        <div class="skwrap" id="skWrap"></div>
+        <p class="sknote" id="skNote"></p>
+      </div>
+
+      <div class="exdivya" id="exDivya" style="display:none">
+        <div class="exdl">Divya says</div>
+        <div class="exdt" id="exDivyaTxt"></div>
+      </div>
+
+      <div class="exnav">
+        <button class="btn-skp" onclick="nextEx()">skip →</button>
+        <button class="btn-nxt" onclick="nextEx()">Done with this one →</button>
+      </div>
+    </div>
+
+    <!-- Complete Screen, closing copy from the PDF -->
+    <div class="screen" id="scrDone">
+      <div class="closing-wrap">
+
+        <div class="closing-eyebrow" id="doneEyebrow">Step 01 complete</div>
+        <h2 class="closing-title" id="doneTitle">You got it out.</h2>
+
+        <!-- Step-specific paragraph -->
+        <p class="done-specific" id="doneSpecific"></p>
+
+        <!-- Reflection prompts -->
+        <div class="reflection-block" id="reflectionBlock">
+          <div class="reflection-label">A couple of things to sit with</div>
+          <p class="reflection-q" id="reflectionQ1"></p>
+          <p class="reflection-q" id="reflectionQ2"></p>
+        </div>
+
+        <!-- Collapsible Divya note -->
+        <button class="divya-note-toggle" onclick="toggleDivyaNote()" id="divyaNoteToggle">
+          <span class="divya-note-toggle-label">A note from Divya</span>
+          <span class="divya-note-toggle-arrow">↓</span>
+        </button>
+
+        <div class="divya-note-content" id="divyaNoteContent">
+          <p class="closing-para">I built this framework out of my own mess. A breakup at 15 that I had no language for. Years of circling the same feelings in different notebooks, wondering why writing it down was not making it better. It got better when I stopped venting and started thinking. That shift, from spilling to analysing, is what these four steps are.</p>
+
+          <div class="closing-quote-block">
+            <p class="closing-quote-text">The four steps in this framework are not a cure. They are a practice. Some days you will move through all four in twenty minutes. Other days you will sit with Step 1 for a week and that will be exactly the right thing. The framework bends. What does not bend is the direction: out of your head, onto the page, into clarity.</p>
+          </div>
+
+          <p class="closing-para">You do not need a perfect notebook. You do not need a quiet Sunday morning. You need a pen and the willingness to be honest with yourself for ten minutes. You clearly have both.</p>
+        </div>
+
+        <div class="closing-find-me">
+          <p class="closing-find-intro">If you want to keep thinking, I'm in two places.</p>
+          <div class="closing-channels">
+            <a href="https://www.instagram.com/thinkingonpaperr/" target="_blank" class="closing-channel">
+              <span class="closing-channel-label">Instagram</span>
+              <span class="closing-channel-handle">@thinkingonpaperr</span>
+              <span class="closing-channel-desc">The thought you were already having, just in smaller pieces, on days when a full framework feels like too much.</span>
+            </a>
+            <a href="https://substack.com/@bhagatdivya" target="_blank" class="closing-channel">
+              <span class="closing-channel-label">Substack</span>
+              <span class="closing-channel-handle">substack.com/@bhagatdivya</span>
+              <span class="closing-channel-desc">Essays and frameworks that model the thinking process out loud. Where the longer work lives.</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="closing-divider"></div>
+
+        <div class="nxtcard">
+          <div class="nxtlbl">If you want to keep going</div>
+          <div class="nxtname" id="nxtName">Name it.</div>
+          <div class="nxtwhen" id="nxtWhen"></div>
+        </div>
+
+        <div class="compbtns">
+          <button class="btn-nxt" onclick="goNext()">Go to next step →</button>
+          <button class="btn-ol" onclick="goHub()">Back to hub</button>
+        </div>
+
+        <p class="closing-footer">Clarity feels better than control. Divya · Thinking On Paper</p>
+        <p class="closing-footer" style="margin-top:8px;opacity:0.4;">© 2026 Thinking On Paper · Divya Bhagat · All rights reserved</p>
+
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+// ── SVG SKETCHES ─────────────────────────────────────────
+
+function skBrainDump() {
+  return `<svg viewBox="0 0 520 188" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    ${[38,62,86,110,134,158,182].map(y => `<line x1="18" y1="${y}" x2="502" y2="${y}" stroke="#EAE6DE" stroke-width=".8"/>`).join('')}
+    <line x1="56" y1="16" x2="56" y2="186" stroke="#FFCDD2" stroke-width=".8"/>
+    <text x="66" y="35" font-size="11" fill="#999" font-style="italic">the meeting tomorrow, what if they think I'm not ready</text>
+    <text x="66" y="59" font-size="11" fill="#999" font-style="italic">three years ago she said something, but also I'm probably fine</text>
+    <text x="66" y="83" font-size="11" fill="#999" font-style="italic">why do I keep going back to that conversation</text>
+    <text x="66" y="107" font-size="12" fill="#333" font-style="italic" font-weight="bold">actually I'm scared they'll see I don't know what I'm doing.</text>
+    <line x1="66" y1="109" x2="444" y2="109" stroke="#CC0000" stroke-width="1.5"/>
+    <text x="452" y="107" font-size="9" fill="#CC0000">← this one</text>
+    <text x="66" y="131" font-size="11" fill="#BBB" font-style="italic">is the pile bigger or smaller than you expected?</text>
+    <text x="22" y="38" font-size="13" fill="#DDD">✏</text>
+  </svg>`;
+}
+
+function sk5Whys() {
+  const chain = [
+    ["anxious about the meeting.", null],
+    ["Why?", "I haven't read the brief."],
+    ["Why?", "I've been avoiding it."],
+    ["Why?", "I'm afraid the feedback will be bad."],
+    ["Why?", "I tied the outcome to my worth."],
+  ];
+  return `<svg viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    ${chain.map((r, i) => {
+      const y = 24 + i * 38;
+      const last = i === chain.length - 1;
+      return `
+        <text x="20" y="${y}" font-size="11" fill="${last ? '#CC0000' : '#888'}" font-style="italic">${r[0]}</text>
+        ${r[1] ? `<text x="38" y="${y + 16}" font-size="${last ? 12 : 11.5}" fill="${last ? '#CC0000' : '#333'}" font-weight="${last ? 'bold' : 'normal'}" font-style="italic">${r[1]}</text>` : ''}
+        ${i < chain.length - 1 ? `<line x1="26" y1="${y + 19}" x2="26" y2="${y + 28}" stroke="#DDD" stroke-width="1" stroke-dasharray="2,2"/>` : ''}
+      `;
+    }).join('')}
+    <rect x="12" y="${24 + 4 * 38 + 22}" width="492" height="26" rx="2" fill="#FFF3F3" stroke="#CC0000" stroke-width="0.8"/>
+    <text x="20" y="${24 + 4 * 38 + 35}" font-size="9" fill="#CC0000" letter-spacing="1">THE FIFTH ANSWER: this is where the real work starts.</text>
+  </svg>`;
+}
+
+function skApprox() {
+  return `<svg viewBox="0 0 520 162" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    ${[0, 1, 2].map(i => {
+      const y = 26 + i * 46;
+      const examples = [
+        "something ending that I haven't named yet.",
+        "quietly agreeing to things I don't want.",
+        "___________________________"
+      ];
+      return `
+        <text x="20" y="${y}" font-size="10" fill="#AAA" font-style="italic">What does this feel like it is about?</text>
+        <line x1="20" y1="${y + 13}" x2="500" y2="${y + 13}" stroke="#E0DCD4" stroke-width=".8"/>
+        <text x="24" y="${y + 11}" font-size="${i === 2 ? 10 : 11.5}" fill="${i === 2 ? '#CCC' : '#333'}" font-style="italic">${examples[i]}</text>
+      `;
+    }).join('')}
+    <text x="20" y="158" font-size="10" fill="#CC0000" font-style="italic">→ even rough answers work. which one feels closest? circle it.</text>
+  </svg>`;
+}
+
+function skIceberg() {
+  return `<svg viewBox="0 0 520 208" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    <line x1="0" y1="72" x2="520" y2="72" stroke="#AAAACC" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="440" y="68" font-size="9" fill="#AAAACC">surface</text>
+    <polygon points="200,16 126,71 274,71" fill="#FFEB99" stroke="#CCC" stroke-width=".8"/>
+    <text x="160" y="50" font-size="10.5" fill="#333" font-style="italic">presenting feeling</text>
+    <rect x="106" y="78" width="308" height="32" rx="2" fill="#E8E8F4" stroke="#CCCCEE" stroke-width=".6"/>
+    <text x="116" y="90" font-size="9" fill="#AAA" font-style="italic">But underneath that, what I might really be feeling is...</text>
+    <text x="116" y="104" font-size="11.5" fill="#333" font-style="italic">I'm actually exhausted.</text>
+    <rect x="86" y="116" width="348" height="32" rx="2" fill="#DCDCEE" stroke="#BBBBEE" stroke-width=".6"/>
+    <text x="96" y="128" font-size="9" fill="#AAA" font-style="italic">one layer deeper...</text>
+    <text x="96" y="142" font-size="11.5" fill="#333" font-style="italic">I'm scared I've been getting it wrong for a long time.</text>
+    <rect x="66" y="154" width="388" height="40" rx="2" fill="#CCCCEE" stroke="#AAAACC" stroke-width=".6"/>
+    <text x="76" y="166" font-size="9" fill="#AAA" font-style="italic">the under-feeling...</text>
+    <text x="76" y="185" font-size="12" fill="#CC0000" font-style="italic">I feel ashamed because I've been hiding from it.</text>
+  </svg>`;
+}
+
+function skSpecificAfter() {
+  const lines = [
+    "If this problem were completely resolved, what would my life look like?",
+    "1. I'd wake up without that low-level dread.",
+    "2. I'd stop checking my phone before coffee.",
+    "3. I'd have that conversation I've been avoiding.",
+    "4. My work would feel like mine again.",
+    "5. I'd stop explaining myself to people who aren't asking.",
+    "6. ___________",
+    "7. ___________",
+    "8. ___________",
+  ];
+  return `<svg viewBox="0 0 520 215" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    <text x="20" y="16" font-size="10" fill="#CC0000" font-style="italic">${lines[0]}</text>
+    ${lines.slice(1).map((l, i) => `
+      <line x1="20" y1="${32 + i * 24}" x2="500" y2="${32 + i * 24}" stroke="#E8E4DC" stroke-width=".7"/>
+      <text x="22" y="${30 + i * 24}" font-size="${i < 5 ? 11 : 10}" fill="${i < 5 ? '#333' : '#CCC'}" font-style="italic">${l}</text>
+      ${i === 4 ? `<line x1="22" y1="${28 + i * 24}" x2="${22 + l.length * 5.7}" y2="${28 + i * 24}" stroke="#CC0000" stroke-width="1.2"/>` : ''}
+    `).join('')}
+    <text x="20" y="210" font-size="9" fill="#888" font-style="italic">→ sentences 4-8 are where it gets honest. underline the detail that surprises you.</text>
+  </svg>`;
+}
+
+function skCeiling() {
+  const items = [
+    ["I don't have enough experience.", "S"],
+    ["I don't have the savings yet.", "C"],
+    ["People like me don't do things like this.", "S"],
+    ["I'd need to upskill first.", "C"],
+  ];
+  return `<svg viewBox="0 0 520 178" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    <text x="20" y="18" font-size="10.5" fill="#333" font-style="italic">the thing I want: ___________________________</text>
+    <line x1="20" y1="26" x2="500" y2="26" stroke="#333" stroke-width="1"/>
+    <text x="20" y="40" font-size="9" fill="#888" font-style="italic">below the line, every reason it will not work:</text>
+    ${items.map((item, i) => {
+      const y = 56 + i * 28;
+      const isS = item[1] === 'S';
+      return `
+        <line x1="20" y1="${y + 10}" x2="500" y2="${y + 10}" stroke="#E8E4DC" stroke-width=".7"/>
+        <text x="22" y="${y + 7}" font-size="11" fill="${isS ? '#AAA' : '#333'}" font-style="${isS ? 'italic' : 'normal'}">${item[0]}</text>
+        <rect x="460" y="${y - 3}" width="22" height="16" rx="2" fill="${isS ? '#EEE' : '#FFF3F3'}" stroke="${isS ? '#CCC' : '#CC0000'}" stroke-width=".8"/>
+        <text x="466" y="${y + 9}" font-size="11" fill="${isS ? '#AAA' : '#CC0000'}" font-weight="bold">${item[1]}</text>
+        ${isS ? `<line x1="22" y1="${y + 4}" x2="${22 + item[0].length * 5.6}" y2="${y + 4}" stroke="#CCC" stroke-width=".7"/>` : ''}
+      `;
+    }).join('')}
+    <text x="20" y="172" font-size="9.5" fill="#CC0000">C = consistently true, a real obstacle. &nbsp;&nbsp; S = a story, something I believe but cannot verify.</text>
+  </svg>`;
+}
+
+function skControl() {
+  return `<svg viewBox="0 0 520 192" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    <rect x="0" y="0" width="520" height="92" fill="#FFFFF8"/>
+    <text x="20" y="18" font-size="12" fill="#212121" font-weight="bold" letter-spacing="1.5">MINE</text>
+    ${[["have the conversation", 38], ["send the application", 62], ["make the appointment", 86]].map(([t, y]) => `
+      <rect x="18" y="${y - 12}" width="${t.length * 6.1 + 16}" height="16" rx="2" fill="#FFEB99"/>
+      <text x="26" y="${y - 1}" font-size="10.5" fill="#212121">${t}</text>
+    `).join('')}
+    <line x1="0" y1="96" x2="520" y2="96" stroke="#212121" stroke-width="2.5"/>
+    <rect x="0" y="96" width="520" height="96" fill="#F8F8F8"/>
+    <text x="20" y="114" font-size="12" fill="#AAAAAA" font-weight="bold" letter-spacing="1.5">NOT MINE</text>
+    ${[["their response", 134], ["the timing", 158], ["what they decide", 182]].map(([t, y]) => `
+      <rect x="18" y="${y - 12}" width="${t.length * 6.1 + 16}" height="16" rx="2" fill="#EEEEEE"/>
+      <text x="26" y="${y - 1}" font-size="10.5" fill="#AAAAAA" text-decoration="line-through">${t}</text>
+    `).join('')}
+    <text x="390" y="158" font-size="10" fill="#AAAAAA" font-style="italic">acknowledge → release →</text>
+  </svg>`;
+}
+
+function skFirstStep() {
+  return `<svg viewBox="0 0 520 158" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+    <text x="20" y="20" font-size="10" fill="#AAA" font-style="italic">Most important item from above my control line:</text>
+    <line x1="20" y1="34" x2="500" y2="34" stroke="#E8E4DC" stroke-width=".8"/>
+    <text x="22" y="31" font-size="12" fill="#333" font-style="italic">have the conversation with my manager.</text>
+    <text x="20" y="56" font-size="10" fill="#AAA" font-style="italic">Smallest possible version of starting (so small it feels embarrassing):</text>
+    <line x1="20" y1="70" x2="500" y2="70" stroke="#E8E4DC" stroke-width=".8"/>
+    <text x="22" y="67" font-size="12" fill="#333" font-style="italic">write 3 bullet points of what I want to say.</text>
+    <rect x="18" y="82" width="484" height="62" rx="3" fill="#FFFFF5" stroke="#CC0000" stroke-width=".8"/>
+    <text x="28" y="100" font-size="10.5" fill="#555">I will do this on</text>
+    <line x1="132" y1="101" x2="216" y2="101" stroke="#CC0000" stroke-width=".8"/>
+    <text x="220" y="100" font-size="10.5" fill="#555">at</text>
+    <line x1="237" y1="101" x2="305" y2="101" stroke="#CC0000" stroke-width=".8"/>
+    <text x="309" y="100" font-size="10.5" fill="#555">for</text>
+    <line x1="329" y1="101" x2="393" y2="101" stroke="#CC0000" stroke-width=".8"/>
+    <text x="397" y="100" font-size="10.5" fill="#555">minutes.</text>
+    <text x="28" y="122" font-size="10" fill="#CC0000" font-style="italic">Not a goal. An appointment.</text>
+    <text x="28" y="137" font-size="10" fill="#888" font-style="italic">"What would I have to believe about myself to do this one thing?"</text>
+  </svg>`;
+}
+
+// DATA from the PDF
+
+const STEPS = [
+  {
+    num: "01",
+    name: "Spill it.",
+    tag: "No editing. No rationalising. No trying to make it make sense yet.",
+    meaning: "I have been journaling since I was 15. And the single biggest mistake I made for years was trying to journal neatly. Trying to make the writing look like I had it together. The whole point of Spill is to do the opposite: to get the actual mess out. Not the version you would tell a friend. The real version. The one that makes you feel slightly embarrassed to have written.",
+    exercises: [
+      {
+        title: "The Brain Dump",
+        prompt: "Set a timer for 7 minutes. Sit with the blank page for a moment before you start. Write the thing taking up the most space right now, one sentence, no matter how clunky. Then keep going. Everything connected to it. Every worry, grievance, loop, question. <em>Do not edit yourself.</em> When the timer goes, stop. Do not read it back yet. Just notice: is the pile bigger or smaller than you expected?",
+        divya: "If 'I don't know where to start' is all you have, write that. Then write why you don't know. That's already the exercise.",
+        timer: 7,
+        note: "A full page, one sentence at the top, then a mess. That's the goal.",
+        sketch: skBrainDump
+      },
+      {
+        title: "The 5 Whys",
+        prompt: "Take the one sentence you wrote at the top. The thing with the most charge. Ask: why does this feel the way it does? Write the first answer, even if it sounds stupid or obvious. Ask why again. About that answer. <em>Five times total. Do not skip ahead.</em>",
+        divya: null,
+        timer: 0,
+        note: "Write the chain vertically, each why below the last answer. The fifth answer is where the real work starts.",
+        sketch: sk5Whys
+      }
+    ],
+    complete: "You got it out.",
+    completeSub: "The mess is visible now. That's different from carrying it. You can actually work with something you can see.",
+    doneSpecific: "You just spilled something. Not the polished version, the actual one. That takes more courage than it sounds. The mess on the page is not the problem. It is the beginning of being able to work with it.",
+    reflections: [
+      "While writing, did anything surprise you? Sometimes the thing with the most charge isn't the one you started with.",
+      "Did the fifth why land somewhere you didn't expect? The one that surprised you slightly, that's usually the real one."
+    ]
+  },
+  {
+    num: "02",
+    name: "Name it.",
+    tag: "Vague feelings stay vague. A named feeling is something you can actually think through.",
+    meaning: "In almost every workshop I have run, there is a moment where someone says: 'I don't even know what I'm feeling.' They're not numb. They're not fine. They're somewhere in between, and that in-between place, where you know something's off but can't name what, is one of the more quietly exhausting places to be. The problem is not the feeling. It's the absence of language for it. And without language, you can't think. You can only loop.",
+    exercises: [
+      {
+        title: "The Approximation Method",
+        prompt: "Do not ask 'what am I feeling.' Terrible question. Produces the longest possible silence. Ask instead: <em>'What does this feel like it is about?'</em> Even rough answers work. 'It feels like something ending' or 'it feels like I've been quietly agreeing to things I don't want.' kinds.",
+        divya: "'I don't know what I'm feeling' is also valid data. Write that. Then write what it feels like to not know.",
+        timer: 0,
+        note: "Start with 'It feels like it is about...' three times. Each one can be different.",
+        sketch: skApprox
+      },
+      {
+        title: "The Under-Feeling",
+        prompt: "Most presenting emotions are covering something quieter. <em>Anger is often fear wearing its coat. Frustration is often grief that ran out of road.</em> Write your presenting feeling at the top. Then: 'But underneath that, what I might really be feeling is ___.' Do this three times, one layer deeper each time. When you find the under-feeling, write it as a full sentence: 'I feel ___ because ___.' Even messy, that sentence is the beginning of working with it.",
+        divya: "Go one layer deeper than you think you need to. The third layer is almost always the one.",
+        timer: 0,
+        note: "Draw the iceberg: surface emotion at the top, three layers below the line.",
+        sketch: skIceberg
+      }
+    ],
+    complete: "You named the thing.",
+    completeSub: "A named feeling is the beginning of being able to work with it rather than just carry it.",
+    doneSpecific: "Naming something that has been unnamed, even approximately, is not a small thing. Most people live in the in-between for a long time. You didn't. You gave it a word and now it is something you can actually think through.",
+    reflections: [
+      "Did any of your approximations feel closer to true than you expected? Sometimes the word finds you before you find it.",
+      "What's sitting with you now that you've named it? You don't have to do anything with it yet. Just notice."
+    ]
+  },
+  {
+    num: "03",
+    name: "Dream the after.",
+    tag: "Not wishful thinking. Diagnostic. You can't map a route without knowing the destination.",
+    meaning: "Andy didn't survive Shawshank on hope in general. He survived on a specific hope: a beach in Zihuatanejo, a boat that needed fixing, a friend who'd come find him. The more specific the after, the more useful it is. Not 'I want to feel better', but what does better actually look like, in concrete detail, on a specific Tuesday morning? That specificity is not indulgent. It is diagnostic information. You cannot build a route to a destination you haven't described.",
+    exercises: [
+      {
+        title: "The Specific After",
+        prompt: "Write: <em>'If this problem were completely resolved, what would my life look like?'</em> Answer in specifics, not feelings only. What would a Tuesday look like? Who would be in it? What would you have stopped doing? What would you be doing instead? Write at least 8 sentences. The first three will be generic. Sentences 4 through 8 is where it gets honest. Underline the most specific detail, the one that surprised you slightly.",
+        divya: "If you wrote 'I'd be happy', go back. That's not specific enough to be useful. What does happy look like on a Wednesday at 9am?",
+        timer: 10,
+        note: "Number each sentence. Force yourself to 8. Sentences 4-8 are where it gets honest.",
+        sketch: skSpecificAfter
+      },
+      {
+        title: "The Ceiling Map",
+        prompt: "Write the thing you want at the top of the page. Draw a line underneath. Below the line: write every reason it will not work. Practical, emotional, embarrassing. All of them. This is not pessimism, it is honesty. Mark each one: <em>C for consistently true, a real obstacle. S for a story, something I believe might be true but cannot actually verify.</em> C items are problems to solve. S items are the ceiling. A ceiling you can see is one you can decide what to do with.",
+        divya: "Most ceilings are made of stories. The real obstacles are fewer than you think.",
+        timer: 0,
+        note: "C items need a plan. S items need one question: is this consistently true, or occasionally true?",
+        sketch: skCeiling
+      }
+    ],
+    complete: "You described where you're going.",
+    completeSub: "The destination is specific now. That changes what the obstacles actually are, and which ones are real.",
+    doneSpecific: "You just did something most people skip entirely. You let yourself be specific about what the other side looks like. Not vague hope. Actual detail. You looked honestly at what's in the way. That combination is rarer than it sounds.",
+    reflections: [
+      "Which sentence in your Specific After surprised you? The one you almost didn't write, that's usually the most honest one.",
+      "How many of your ceiling items turned out to be S? More than you expected, or fewer?"
+    ]
+  },
+  {
+    num: "04",
+    name: "Roll the ball.",
+    tag: "Build what you can pull. Release what you can't. Then actually start.",
+    meaning: "This is the step where reflection becomes movement. You have spilled the mess, named the feeling, and seen the other side. Now you build the path. First: list every lever you could pull. Then: sort ruthlessly between what is yours to move and what is not. Finally: start. Not with the whole plan, with the first ten minutes of it. The ball does not need a push. It just needs to be placed on a slope.",
+    exercises: [
+      {
+        title: "The Control Line",
+        prompt: "First, prepare your toolkit: write <em>'To get from here to the after, I would need to...'</em> and list everything: habits, conversations, decisions, boundaries, information, support. Don't filter yet. Then draw a line across a fresh page. MINE above it. NOT MINE below. Sort every toolkit item: above if you can act on it this week, no permission needed. Below if it requires someone else first. <em>Everything below: acknowledge it, then release it.</em> Circle the three most important items above the line.",
+        divya: "The NOT MINE column is not a defeat. It's a boundary. Slightly different. Arguably more useful.",
+        timer: 0,
+        note: "The line should be bold and real. MINE items get circled. NOT MINE items get released.",
+        sketch: skControl
+      },
+      {
+        title: "The Embarrassingly Small First Step",
+        prompt: "Take the most important item from above your control line. Write the smallest possible version of starting. Not the plan, <em>the first ten minutes.</em> So small it feels embarrassing. Good. That is the right size. Write: 'I will do this on ___ at ___ for ___ minutes.' Not a goal. An appointment. Ask: 'What would I have to believe about myself to do this one thing?' If you believe it, you just ran out of reasons not to start.",
+        divya: "The feeling that it's 'too small to count' is the correct signal. That's the right size.",
+        timer: 0,
+        note: "Write it as an appointment: day, time, duration. Not a goal. A commitment.",
+        sketch: skFirstStep
+      }
+    ],
+    complete: "You found the slope.",
+    completeSub: "You know what's yours to move. You have the first step. Not a plan, a beginning. That's the whole thing.",
+    doneSpecific: "Reflection became movement. You sorted what's yours from what isn't, which is harder than it sounds, and you wrote the first step down as an appointment. The ball is on the slope now. That's different from where you started.",
+    reflections: [
+      "How did it feel to put something in the NOT MINE column? Relief, resistance, or something else entirely?",
+      "Does the first step feel embarrassingly small? Good. Did anything shift just from writing it down?"
+    ]
+  }
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let curStep = 0, curEx = 0, tInt = null, tSecs = 0, tRun = false;
+
+// ── NAVIGATION ────────────────────────────────────────────
+function goLetter() { showPage('pgLetter'); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'pgLetter') {
+    const d = new Date();
+    const opts = { year: 'numeric', month: 'long', day: 'numeric' };
+    const str = d.toLocaleDateString('en-GB', opts);
+    const el = document.getElementById('letterDate');
+    const el2 = document.getElementById('letterDateClosing');
+    if (el) el.textContent = str;
+    if (el2) el2.textContent = str;
+  }
+}
+
+
+function showScr(id) {
+  document.querySelectorAll('#pgStep .screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goWelcome() { showPage('pgWelcome'); }
+function goHub() { clearTmr(); buildStreak(); detectParam(); showPage('pgHub'); }
+
+function startStep(idx) {
+  curStep = idx; curEx = 0;
+  const s = STEPS[idx];
+
+  document.getElementById('shlbl').textContent = `STEP ${s.num} OF 4`;
+  document.getElementById('iTitle').textContent = `step ${s.num}: ${s.name.toLowerCase().replace('.', '')}`;
+  document.getElementById('iTag').textContent = s.tag;
+  document.getElementById('iMeaning').innerHTML = s.meaning;
+
+  buildDots(s.exercises.length + 1, 0);
+  showScr('scrIntro');
+  showPage('pgStep');
+}
+
+function startEx() {
+  loadEx(0);
+  showScr('scrEx');
+  buildDots(STEPS[curStep].exercises.length + 1, 1);
+}
+
+function loadEx(idx) {
+  curEx = idx;
+  const ex = STEPS[curStep].exercises[idx];
+
+  document.getElementById('exBadge').textContent = `Exercise ${idx + 1}`;
+  document.getElementById('exTitle').textContent = ex.title;
+  document.getElementById('exPrompt').innerHTML = ex.prompt;
+
+  const divyaEl = document.getElementById('exDivya');
+  if (ex.divya) {
+    document.getElementById('exDivyaTxt').textContent = ex.divya;
+    divyaEl.style.display = 'block';
+  } else {
+    divyaEl.style.display = 'none';
+  }
+
+  const tr = document.getElementById('trow');
+  clearTmr();
+  if (ex.timer > 0) {
+    tr.style.display = 'flex';
+    tSecs = ex.timer * 60;
+    document.getElementById('tdisp').textContent = fmt(tSecs);
+    document.getElementById('tdisp').className = 'tdisp';
+    document.getElementById('tbtn').textContent = 'Start timer';
+  } else {
+    tr.style.display = 'none';
+  }
+
+  document.getElementById('skWrap').innerHTML = ex.sketch();
+  document.getElementById('skNote').textContent = ex.note;
+}
+
+function nextEx() {
+  clearTmr();
+  const s = STEPS[curStep];
+  if (curEx < s.exercises.length - 1) {
+    loadEx(curEx + 1);
+    buildDots(s.exercises.length + 1, curEx + 2);
+  } else {
+    markStreak();
+    const nx = STEPS[(curStep + 1) % 4];
+    document.getElementById('doneEyebrow').textContent = `Step ${s.num} complete`;
+    document.getElementById('doneTitle').textContent = s.complete;
+    document.getElementById('doneSpecific').textContent = s.doneSpecific;
+    document.getElementById('reflectionQ1').textContent = s.reflections[0];
+    document.getElementById('reflectionQ2').textContent = s.reflections[1];
+    document.getElementById('nxtName').textContent = nx.name;
+    document.getElementById('nxtWhen').textContent = nx.tag;
+    buildDots(s.exercises.length + 1, s.exercises.length + 1);
+    showScr('scrDone');
+  }
+}
+
+function goNext() { startStep((curStep + 1) % 4); }
+
+// ── PROGRESS DOTS ─────────────────────────────────────────
+function buildDots(total, active) {
+  const w = document.getElementById('pdots');
+  w.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'pd';
+    if (i < active) d.classList.add('done');
+    if (i === active) d.classList.add('active');
+    w.appendChild(d);
+  }
+}
+
+// ── TIMER ─────────────────────────────────────────────────
+function toggleTimer() {
+  if (tRun) {
+    clearTmr();
+    document.getElementById('tdisp').className = 'tdisp';
+    document.getElementById('tbtn').textContent = 'Resume';
+  } else {
+    tRun = true;
+    document.getElementById('tdisp').className = 'tdisp running';
+    document.getElementById('tbtn').textContent = 'Pause';
+    tInt = setInterval(() => {
+      tSecs--;
+      document.getElementById('tdisp').textContent = fmt(tSecs);
+      if (tSecs <= 0) {
+        clearTmr();
+        document.getElementById('tdisp').textContent = 'Done ✦';
+        document.getElementById('tdisp').className = 'tdisp done';
+        document.getElementById('tbtn').textContent = 'Restart';
+      }
+    }, 1000);
+  }
+}
+
+function clearTmr() {
+  if (tInt) { clearInterval(tInt); tInt = null; }
+  tRun = false;
+}
+
+function fmt(s) { return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`; }
+
+// ── STREAK ────────────────────────────────────────────────
+function buildStreak() {
+  const data = JSON.parse(localStorage.getItem('rop_streak') || '[]');
+  const w = document.getElementById('streakWrap');
+  w.innerHTML = '';
+  const today = new Date().toDateString();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = d.toDateString();
+    const dot = document.createElement('div');
+    dot.className = 'sdot';
+    if (data.includes(ds)) dot.classList.add('done');
+    if (ds === today && data.includes(ds)) { dot.classList.remove('done'); dot.classList.add('today'); }
+    dot.title = ds;
+    w.appendChild(dot);
+  }
+  if (data.length > 0) {
+    const n = document.createElement('span');
+    n.className = 'snote';
+    n.textContent = data.includes(today) ? 'you showed up today ✦' : `${data.length} session${data.length > 1 ? 's' : ''} total`;
+    w.appendChild(n);
+  }
+}
+
+function markStreak() {
+  const data = JSON.parse(localStorage.getItem('rop_streak') || '[]');
+  const today = new Date().toDateString();
+  if (!data.includes(today)) { data.push(today); localStorage.setItem('rop_streak', JSON.stringify(data)); }
+}
+
+// ── QUIZ PARAM ────────────────────────────────────────────
+function detectParam() {
+  const step = new URLSearchParams(window.location.search).get('step');
+  if (step) {
+    const idx = parseInt(step) - 1;
+    if (idx >= 0 && idx < 4) {
+      const c = document.getElementById(`card${idx}`);
+      if (c) {
+        c.classList.add('rec');
+        const nm = c.querySelector('.sname');
+        if (!nm.querySelector('.rtag')) {
+          const t = document.createElement('span');
+          t.className = 'rtag';
+          t.textContent = 'Your result';
+          nm.appendChild(t);
+        }
+      }
+    }
+  }
+}
+
+// Toggle Divya note on completion screen
+function toggleDivyaNote() {
+  const toggle = document.getElementById('divyaNoteToggle');
+  const content = document.getElementById('divyaNoteContent');
+  
+  toggle.classList.toggle('expanded');
+  content.classList.toggle('expanded');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+buildStreak();
+detectParam();
+</script>
+</body>
+</html>

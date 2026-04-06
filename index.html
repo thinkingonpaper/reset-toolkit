@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Are You Actually Stuck? — Thinking On Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --butter: #FFFFED;
+    --sun: #FFEB99;
+    --red: #CC0000;
+    --black: #000000;
+    --dark: #212121;
+    --charcoal: #262627;
+    --parch: #F4F1EA;
+    --muted: #777777;
+    --rule: #D8D4CC;
+    --white: #ffffff;
+    /* Legacy aliases used throughout */
+    --ink: #212121;
+    --paper: #FFFFED;
+    --cream: #F4F1EA;
+    --rust: #CC0000;
+    --rust-light: #FFEB99;
+    --sage: #444444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* SCREENS */
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .screen.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* LANDING */
+  #landing {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #landing::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,74,42,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .landing-inner {
+    max-width: 560px;
+    text-align: center;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .landing-title em {
+    font-style: italic;
+    color: var(--rust-light);
+  }
+
+  .landing-sub {
+    font-size: 16px;
+    color: rgba(246,241,232,0.7);
+    line-height: 1.65;
+    margin-bottom: 14px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .landing-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: rgba(246,241,232,0.4);
+    max-width: 420px;
+    margin: 0 auto 20px;
+  }
+
+  .landing-examples {
+    font-size: 13px;
+    color: rgba(246,241,232,0.4);
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 44px;
+    font-style: italic;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: var(--paper);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover {
+    background: #a03e22;
+    transform: translateY(-1px);
+  }
+
+  .meta {
+    margin-top: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(246,241,232,0.25);
+  }
+
+  /* QUIZ */
+  #quiz {
+    background: var(--paper);
+    color: var(--ink);
+    justify-content: flex-start;
+    padding-top: 60px;
+  }
+
+  .quiz-inner {
+    max-width: 600px;
+    width: 100%;
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--rule);
+    margin-bottom: 48px;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--rust);
+    border-radius: 1px;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .q-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 36px;
+    color: var(--ink);
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    padding: 18px 22px;
+    cursor: pointer;
+    transition: all 0.18s;
+    border-radius: 2px;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.55;
+    position: relative;
+  }
+
+  .option:hover {
+    border-color: var(--rust);
+    background: white;
+  }
+
+  .option.selected {
+    border-color: var(--rust);
+    background: white;
+  }
+
+  .option.selected::after {
+    content: '✓';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--rust);
+    font-size: 14px;
+  }
+
+  /* RESULT */
+  #result {
+    background: var(--ink);
+    justify-content: flex-start;
+    padding-top: 60px;
+  }
+
+  .result-inner {
+    max-width: 620px;
+    width: 100%;
+  }
+
+  .result-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .result-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+
+  .result-headline em {
+    font-style: italic;
+    color: var(--rust-light);
+  }
+
+  .result-body {
+    font-size: 15px;
+    color: rgba(246,241,232,0.7);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* TOOLKIT CTA — single email form */
+  .toolkit-cta {
+    background: var(--dark);
+    padding: 28px 32px;
+    margin: 16px 0 28px;
+    border-left: 3px solid var(--red);
+  }
+
+  .toolkit-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sun);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .toolkit-desc {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--butter);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .toolkit-desc-sub {
+    font-size: 13px;
+    color: rgba(255,255,237,0.5);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .btn-toolkit {
+    display: inline-block;
+    background: var(--red);
+    color: var(--butter);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 15px 32px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.15s;
+  }
+  .btn-toolkit:hover { background: var(--sun); color: var(--black); }
+
+
+
+
+
+
+
+
+
+
+  .result-footer {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(246,241,232,0.2);
+    text-align: center;
+  }
+
+  /* CALCULATING */
+  #calculating {
+    background: var(--ink);
+    text-align: center;
+  }
+
+  .calc-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 1.5px solid rgba(246,241,232,0.1);
+    border-top-color: var(--rust);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .calc-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(246,241,232,0.6);
+  }
+
+  /* CONFIRMATION */
+  @media (max-width: 480px) {
+    .screen { padding: 32px 20px; }
+    #quiz { padding-top: 40px; }
+    #result { padding-top: 40px; }
+    .email-block { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="screen active">
+  <div class="landing-inner">
+    <span class="eyebrow">Thinking On Paper · Reset Diagnostic</span>
+    <h1 class="landing-title">Where are you <em>actually</em> stuck?</h1>
+    <p class="landing-sub">You know something's wrong. You just can't figure out where the knot is — or locate the feeling, let alone the solution.</p>
+    <p class="landing-meta">8 questions. 2 minutes. A specific answer.</p>
+    <button class="btn-primary" onclick="startQuiz()">Find my stuck point →</button>
+    <p class="meta">8 questions · no email required to start</p>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen">
+  <div class="quiz-inner">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <span class="q-counter" id="qCounter">Question 1 of 8</span>
+    <p class="q-text" id="qText"></p>
+    <div class="options" id="optionsContainer"></div>
+  </div>
+</div>
+
+<!-- CALCULATING -->
+<div id="calculating" class="screen">
+  <div class="calc-inner">
+    <div class="spinner"></div>
+    <p class="calc-text">Finding your stuck point...</p>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="screen">
+  <div class="result-inner">
+    <span class="result-tag" id="resultTag"></span>
+    <h2 class="result-headline" id="resultHeadline"></h2>
+    <p class="result-body" id="resultBody1"></p>
+    <p class="result-body" id="resultBody2"></p>
+    <p class="result-body" id="resultBody3"></p>
+    <div class="toolkit-cta">
+      <span class="toolkit-eyebrow">Reset On Paper Toolkit</span>
+      <p class="toolkit-desc">There are detailed exercises, prompts, and a step-by-step guide waiting for you to work through this.</p>
+      <p class="toolkit-desc-sub">The toolkit is interactive. It walks you through your exact stuck point — one exercise at a time, with a timer, and a sketch of how to do it on paper.</p>
+      <a href="toolkit.html" id="toolkitBtn" class="btn-toolkit">Work through it now →</a>
+    </div>
+    <p class="result-footer">© 2026 Thinking On Paper · Divya Bhagat · All rights reserved · @thinkingonpaperr</p>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      text: "You've been carrying this for a while. When someone asks \"what's going on with you?\", what actually happens?",
+      options: [
+        { text: "I talk for 20 minutes and feel no clearer at the end", score: "A" },
+        { text: "I say \"it's fine\" because I genuinely don't know where to start", score: "B" },
+        { text: "I explain it perfectly — I just don't know what to DO about it", score: "C" },
+        { text: "I know what to do. I just can't make myself do it.", score: "D" }
+      ]
+    },
+    {
+      text: "Pick the sentence that lives in your head rent-free:",
+      options: [
+        { text: "\"I have too much going on to think straight\"", score: "A" },
+        { text: "\"I don't even know what I'm feeling right now\"", score: "B" },
+        { text: "\"I can see exactly where I want to be. I just can't figure out how to get there\"", score: "C" },
+        { text: "\"I've figured this out a hundred times. Why am I still here?\"", score: "D" }
+      ]
+    },
+    {
+      text: "You sit down to journal or think it through. What happens in the first 5 minutes?",
+      options: [
+        { text: "I fill two pages and feel exhausted but no clearer", score: "A" },
+        { text: "I stare at the page. Nothing comes.", score: "B" },
+        { text: "I write something good — then immediately spiral into \"but what does that even mean for my life\"", score: "C" },
+        { text: "I write my action plan for the 11th time. Still haven't done it.", score: "D" }
+      ]
+    },
+    {
+      text: "Someone you trust asks: \"what would actually make this better?\" You:",
+      options: [
+        { text: "List six different things that are all related but also all different", score: "A" },
+        { text: "Say \"I genuinely don't know\" — and mean it", score: "B" },
+        { text: "Describe exactly what better looks like, then immediately doubt whether it's realistic", score: "C" },
+        { text: "Already know the answer. The knowing isn't the problem.", score: "D" }
+      ]
+    },
+    {
+      text: "The last time you got unstuck, what actually moved it?",
+      options: [
+        { text: "Time passing and things naturally becoming less overwhelming", score: "A" },
+        { text: "One conversation where someone helped me name what I was feeling", score: "B" },
+        { text: "Someone showing me a concrete path I hadn't thought of", score: "C" },
+        { text: "Running out of time to overthink it and just doing the thing", score: "D" }
+      ]
+    },
+    {
+      text: "Honestly — when you imagine things being better, what happens?",
+      options: [
+        { text: "I can't hold one image — too many things need to be better simultaneously", score: "A" },
+        { text: "The image feels fake, like I'm imagining someone else's life", score: "B" },
+        { text: "I can see it clearly. I just keep finding reasons it won't work.", score: "C" },
+        { text: "I've been imagining it so long I'm bored of the vision. I just need to move.", score: "D" }
+      ]
+    },
+    {
+      text: "What does \"stuck\" feel like in your body, if you had to pick one:",
+      options: [
+        { text: "Scattered. Like ten tabs open and none of them loading.", score: "A" },
+        { text: "Foggy. Like trying to think through glass.", score: "B" },
+        { text: "Tight. Like I can see the door but can't find which key fits.", score: "C" },
+        { text: "Heavy. Like I know exactly what I need to do and I'm just... not doing it.", score: "D" }
+      ]
+    },
+    {
+      text: "Last one. What do you actually need right now — be honest:",
+      options: [
+        { text: "Someone to help me sort through the pile and figure out what actually matters", score: "A" },
+        { text: "Someone to help me figure out what I'm even feeling", score: "B" },
+        { text: "Someone to help me believe the thing I want is actually possible", score: "C" },
+        { text: "Someone to make me stop thinking and start moving", score: "D" }
+      ]
+    }
+  ];
+
+  const results = {
+    A: {
+      tag: "Your stuck point — The Spill",
+      headline: "You have too many open tabs — <em>and no way to close them.</em>",
+      body1: "Here's what's actually happening: you're not overwhelmed because you're weak at handling things. You're overwhelmed because you're trying to process a very complex operation entirely inside your skull — with no external surface, no way to see the pile, and absolutely no way to close a tab you can't locate.",
+      body2: "You've probably tried to \"sort through it\" approximately a dozen times. Each attempt ends with you either exhausted, distracted by a new urgent thing, or — the classic — making a very tidy list that somehow doesn't touch the actual problem. That's not a discipline failure. That's just what happens when the processing unit is also the storage unit. It gets full.",
+      body3: "The noise isn't the problem. The fact that you can't separate signal from noise — that's the problem. And you cannot do that inside your own head. You need to get it out first. All of it. Messily, with no particular order, like tipping a bag out on the floor just to see what's actually in there.",
+      tryText: "Start with the thing taking up the most space right now. Write it in one sentence. You do not have to sound polished.\n\nThen ask: why does this feel the way it does? Write whatever comes. Then ask why again. And again. Five times.\n\n<em>\"I'm anxious about this meeting\" → Why? \"I haven't read the brief\" → Why? \"I've been avoiding it\" → Why? \"I'm afraid the feedback will be bad\" → Why? \"I tied the outcome to my worth.\"</em>\n\nThe first answer is always the surface. The fifth is usually the thing.\n\nOnce you've found it — you can use the Reset on Paper Framework to work through your knot further. Spill is just the beginning.",
+      note: "This is exactly where the Reset on Paper Framework starts — not because spilling it out magically fixes anything, but because you cannot think clearly about something you haven't externalised yet. The mess on the page isn't the problem. It's the beginning of being able to work with it. Congratulations — you feel chaotic. That means it's working."
+    },
+    B: {
+      tag: "Your stuck point — The Name",
+      headline: "You know something's wrong. You just can't <em>get specific enough to work with it.</em>",
+      body1: "You're not numb. You're not fine. You're also not entirely sure what you are — and that in-between place, where you know something's off but can't name what, is one of the more quietly exhausting places to be. Especially when people keep asking \"but what's actually wrong?\" and you have to say \"I genuinely don't know\" while knowing that sounds like a non-answer.",
+      body2: "Here's the thing about unnamed feelings: they don't stay quiet just because you can't label them. They find other ways to show up. Sudden irritability at the weather app being wrong. Crying at a completely unrelated advert. Picking a fight about something that is definitively not the thing. The feeling is in there. It just hasn't found language yet.",
+      body3: "The fog isn't empty — it's dense. It's too much feeling compressed into too little words. And \"what am I feeling\" is, unfortunately, one of the least useful questions you can ask yourself when you're already in it. Too big. Too open. The blank page just stares back.",
+      tryText: "Don't ask \"what am I feeling.\" That's the question that produces the longest silence.\n\nAsk instead: <em>\"What does this feel like it's about?\"</em>\n\nNot what it IS about — what it feels like it's about. There's a difference, and that difference is the door. Write whatever comes, even if it's approximate. \"It feels like something ending.\" \"It feels like I've been quietly agreeing to things I don't actually want.\" \"It feels like I'm waiting for something and I don't know what.\"\n\nYou don't need to be right yet. You just need to be approximate enough to have something to work with.",
+      note: "Naming the feeling is the step that makes every other step possible in the Reset on Paper Framework. It sounds almost insultingly simple — just name it — but most people skip straight to trying to fix the situation without ever getting specific about what they're actually carrying. Vague feelings are impossible to think through. A named feeling, even a messy one, is at least something you can pick up."
+    },
+    C: {
+      tag: "Your stuck point — The After",
+      headline: "You can see what you want — you just can't <em>believe it's actually available to you.</em>",
+      body1: "You are not stuck because you lack direction. You know where you want to go. You could describe it right now, in reasonable detail, with specific feelings attached. The problem is that somewhere between the vision and the first actual step, a very persuasive internal voice starts listing objections. Practical ones. Reasonable ones. Ones that are technically true but suspiciously well-timed.",
+      body2: "What you have is not indecision. It's a vision with an invisible ceiling on it — a boundary you drew at some point, probably for a good reason, that has now quietly become the limit of what you let yourself believe is possible for you specifically. The vision is real. The ceiling is the story.",
+      body3: "Staying in \"I can see it but can't get there\" is, honestly, quite comfortable — and the version where you go for it and it doesn't work out, that one's riskier. The gap between where you are and where you want to be becomes the place you live. This is far less frightening than the gap between where you are and where you tried to go and didn't make it.",
+      tryText: "Write down the thing you want. Specifically — not \"a better life\" but the actual thing, with detail.\n\nThen write every reason it won't work. All of them, including the embarrassing ones.\n\nFor each reason, ask yourself: <em>\"Is this consistently true — or is this a story I've been telling myself about what's available to me?\"</em>\n\nMost of the objections will be real. A few won't be. The ones that aren't real — those are the ceiling. And a ceiling you can see is one you can decide what to do with. That's different from one you can't locate.",
+      note: "The Reset on Paper Framework has a whole step called \"Dream the After\" — and it's not called that because dreaming is the goal. It's called that because most people are so busy managing the present that they've never actually let themselves be specific about what the other side looks like. Once you can see it clearly enough, the objections start to have addresses. And an objection with an address is something you can actually work with."
+    },
+    D: {
+      tag: "Your stuck point — The Action",
+      headline: "You have the clarity. <em>You just can't move. Or you've moved — and still can't let go.</em>",
+      body1: "There are two versions of action-stuck, and they feel almost identical from the inside. The first: you know what to do and haven't done it yet. The second: you've already done it — sent the email, had the conversation, made the decision — and you're still stuck. Not about starting anymore. About what to do with your hands while something that's no longer yours to control plays out.",
+      body2: "If you haven't moved yet — you're waiting for the feeling of certainty that will make starting feel safe. That feeling is not available before you start. It is only produced by starting. Which is terrible news and also the whole truth of it.",
+      body3: "If you've already moved — the problem isn't action anymore. You've done everything you can. The work now is drawing a line. Above the line: everything that's still yours to do, think, build, decide. Below the line: what happens next. That part isn't yours. Checking it one more time won't change it. Picking one thing above the line and doing that — that's the move.",
+      tryText: "<strong>If you haven't started yet:</strong>\n\nFind the smallest possible version of the first step. Not the plan — the first ten minutes of it. Embarrassingly small.\n\nThen ask: <em>\"What would I have to believe is true about myself to do that one thing today?\"</em>\n\nWrite it down. If you don't believe it — that belief is the work. If you do believe it — you just ran out of reasons not to start.\n\n<strong>If you've already done what you can:</strong>\n\nWrite down everything you've done. Actually list it. Then draw a line underneath.\n\nAbove the line is yours. Below the line — what happens next — isn't.\n\nPick one thing above the line. Do that.",
+      note: "The Reset on Paper Framework has a step called 'Build the Toolkit' — and inside it, one distinction that matters: work on what you can control, and release what you can't. Releasing is not giving up. It's noticing where your part ends. That line is worth knowing precisely — because everything above it is still yours."
+    }
+  };
+
+  let currentQ = 0;
+  let scores = { A: 0, B: 0, C: 0, D: 0 };
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.add('active');
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+    window.scrollTo(0, 0);
+  }
+
+  function startQuiz() {
+    currentQ = 0;
+    scores = { A: 0, B: 0, C: 0, D: 0 };
+    renderQuestion();
+    showScreen('quiz');
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    const progress = ((currentQ) / questions.length) * 100;
+
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('qCounter').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+    document.getElementById('qText').textContent = q.text;
+
+    const container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = opt.text;
+      btn.onclick = () => selectOption(btn, opt.score);
+      container.appendChild(btn);
+    });
+  }
+
+  function selectOption(btn, score) {
+    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+
+    setTimeout(() => {
+      scores[score]++;
+      currentQ++;
+
+      if (currentQ < questions.length) {
+        renderQuestion();
+        document.getElementById('quiz').style.animation = 'none';
+        document.getElementById('quiz').offsetHeight;
+        document.getElementById('quiz').style.animation = 'fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+      } else {
+        showScreen('calculating');
+        setTimeout(showResult, 1800);
+      }
+    }, 280);
+  }
+
+  function getResult() {
+    return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  function showResult() {
+    const key = getResult();
+    const r = results[key];
+
+    document.getElementById('resultTag').textContent = r.tag;
+    document.getElementById('resultHeadline').innerHTML = r.headline;
+    document.getElementById('resultBody1').innerHTML = r.body1;
+    document.getElementById('resultBody2').innerHTML = r.body2;
+    document.getElementById('resultBody3').innerHTML = r.body3;
+    
+
+
+    // Point toolkit to the correct step
+    const stepMap = { A: 1, B: 2, C: 3, D: 4 };
+    currentToolkitStep = stepMap[key] || 1;
+
+    showScreen('result');
+  }
+  // ── TOOLKIT LINK ─────────────────────────────────────────
+  let currentToolkitStep = 1;
+
+</script>
+</body>
+</html>
